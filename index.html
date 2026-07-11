@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Glassmorphism Calculator</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <!-- Calculator Screen -->
+        <div class="screen">
+            <div class="expression-display" id="expression"></div>
+            <div class="input-display" id="input">0</div>
+            <div class="preview-display" id="preview"></div>
+        </div>
+
+        <!-- Calculator Keypad -->
+        <div class="keypad">
+            <button class="key utility" data-key="Escape" id="key-clear">AC</button>
+            <button class="key utility" data-key="Backspace" id="key-backspace">DEL</button>
+            <button class="key utility" data-key="negate" id="key-negate">±</button>
+            <button class="key operator" data-key="/" id="key-divide">÷</button>
+
+            <button class="key number" data-key="7">7</button>
+            <button class="key number" data-key="8">8</button>
+            <button class="key number" data-key="9">9</button>
+            <button class="key operator" data-key="*" id="key-multiply">×</button>
+
+            <button class="key number" data-key="4">4</button>
+            <button class="key number" data-key="5">5</button>
+            <button class="key number" data-key="6">6</button>
+            <button class="key operator" data-key="-" id="key-subtract">−</button>
+
+            <button class="key number" data-key="1">1</button>
+            <button class="key number" data-key="2">2</button>
+            <button class="key number" data-key="3">3</button>
+            <button class="key operator" data-key="+" id="key-add">+</button>
+
+            <button class="key utility" data-key="%" id="key-percent">%</button>
+            <button class="key number" data-key="0">0</button>
+            <button class="key number" data-key=".">.</button>
+            <button class="key equals" data-key="Enter" id="key-equals">=</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

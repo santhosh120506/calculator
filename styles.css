@@ -1,0 +1,290 @@
+:root {
+    --bg-gradient: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0f0f1b 100%);
+    --calc-bg: rgba(25, 25, 35, 0.65);
+    --border-color: rgba(255, 255, 255, 0.08);
+    
+    /* Text colors */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    --text-preview: rgba(255, 255, 255, 0.7);
+    
+    /* Key background colors */
+    --key-num-bg: rgba(255, 255, 255, 0.06);
+    --key-num-hover: rgba(255, 255, 255, 0.12);
+    --key-util-bg: rgba(99, 102, 241, 0.15);
+    --key-util-hover: rgba(99, 102, 241, 0.25);
+    --key-util-text: #818cf8;
+    --key-op-bg: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%);
+    --key-op-hover: linear-gradient(135deg, #ff8585 0%, #ffa475 100%);
+    --key-eq-bg: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --key-eq-hover: linear-gradient(135deg, #7c7ffd 0%, #b975ff 100%);
+    
+    /* Card details */
+    --card-blur: blur(25px) saturate(180%);
+    --card-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), 
+                   inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    
+    /* Font sizes */
+    --font-expr: 1.1rem;
+    --font-input: 2.8rem;
+    --font-preview: 1.3rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-gradient);
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Background ambient light effects */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.25;
+}
+
+body::before {
+    background: #6366f1;
+    top: 20%;
+    left: 20%;
+}
+
+body::after {
+    background: #ff6b6b;
+    bottom: 20%;
+    right: 20%;
+}
+
+/* Calculator Container */
+.calculator-container {
+    width: 100%;
+    max-width: 370px;
+    background: var(--calc-bg);
+    backdrop-filter: var(--card-blur);
+    -webkit-backdrop-filter: var(--card-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.3s ease;
+}
+
+/* Screen Styles */
+.screen {
+    width: 100%;
+    padding: 20px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 140px;
+    word-break: break-all;
+    overflow-x: auto;
+    overflow-y: hidden;
+    /* Custom Scrollbar for expression overflow */
+    scrollbar-width: none; /* Firefox */
+}
+
+.screen::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.expression-display {
+    font-size: var(--font-expr);
+    color: var(--text-secondary);
+    font-weight: 300;
+    min-height: 1.5em;
+    width: 100%;
+    text-align: right;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    transition: all 0.2s ease;
+}
+
+.expression-display::-webkit-scrollbar {
+    display: none;
+}
+
+.input-display {
+    font-size: var(--font-input);
+    color: var(--text-primary);
+    font-weight: 400;
+    width: 100%;
+    text-align: right;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    transition: all 0.15s ease;
+}
+
+.input-display::-webkit-scrollbar {
+    display: none;
+}
+
+.preview-display {
+    font-size: var(--font-preview);
+    color: var(--text-preview);
+    font-weight: 300;
+    min-height: 1.5em;
+    width: 100%;
+    text-align: right;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.preview-display.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Keypad Grid */
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* Keys Base Styles */
+.key {
+    border: none;
+    outline: none;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease, background 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Specific Key Types */
+.key.number {
+    background: var(--key-num-bg);
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.key.number:hover {
+    background: var(--key-num-hover);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+.key.utility {
+    background: var(--key-util-bg);
+    color: var(--key-util-text);
+}
+
+.key.utility:hover {
+    background: var(--key-util-hover);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+}
+
+.key.operator {
+    background: var(--key-op-bg);
+    font-size: 1.6rem;
+}
+
+.key.operator:hover {
+    background: var(--key-op-hover);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+}
+
+.key.equals {
+    background: var(--key-eq-bg);
+    border-radius: 18px;
+    font-size: 1.6rem;
+}
+
+.key.equals:hover {
+    background: var(--key-eq-hover);
+    box-shadow: 0 6px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Action animations & key states */
+.key:active, .key.pressed {
+    transform: scale(0.92);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.key.operator:active, .key.operator.pressed {
+    box-shadow: 0 2px 10px rgba(255, 107, 107, 0.2), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.key.equals:active, .key.equals.pressed {
+    box-shadow: 0 2px 12px rgba(99, 102, 241, 0.25), inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Ripple/Tap effect helper class */
+.ripple {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple-animation 0.4s linear;
+    pointer-events: none;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Responsiveness adjustments */
+@media (max-height: 600px) {
+    .calculator-container {
+        max-width: 320px;
+        padding: 16px;
+        gap: 12px;
+    }
+    
+    .screen {
+        min-height: 100px;
+        padding: 12px;
+    }
+    
+    :root {
+        --font-input: 2.2rem;
+    }
+    
+    .keypad {
+        gap: 8px;
+    }
+    
+    .key {
+        font-size: 1.2rem;
+        border-radius: 14px;
+    }
+}
